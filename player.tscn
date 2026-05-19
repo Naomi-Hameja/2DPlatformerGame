@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://coxoa0juibbty"]
+
+[ext_resource type="Script" uid="uid://cndaqr8j7kcbc" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="SpriteFrames" uid="uid://bvpvukydlwpll" path="res://mj_sprite_frames.tres" id="2_onrkg"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4flbx"]
+radius = 6.0
+height = 12.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_onrkg"]
+size = Vector2(53, 66.5)
+
+[node name="player" type="CharacterBody2D" unique_id=742543208]
+script = ExtResource("1_onrkg")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1039160205]
+texture_filter = 1
+sprite_frames = ExtResource("2_onrkg")
+animation = &"idle"
+frame_progress = 0.48754856
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=742210877]
+position = Vector2(-27, 34)
+shape = SubResource("CapsuleShape2D_4flbx")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="." unique_id=2042567200]
+position = Vector2(27, 34)
+shape = SubResource("CapsuleShape2D_4flbx")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1115476040]
+limit_left = 0
+limit_bottom = 850
+position_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+editor_draw_limits = true
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1679384605]
+position = Vector2(-0.5, 14.75)
+shape = SubResource("RectangleShape2D_onrkg")

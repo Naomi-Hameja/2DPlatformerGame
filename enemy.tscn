@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://dsrak2okykd0e"]
+
+[ext_resource type="Script" uid="uid://bp1beu3mbx0bv" path="res://enemy.gd" id="1_iifgy"]
+[ext_resource type="Texture2D" uid="uid://n58k1vnn8hor" path="res://platformpacks/platform_pack1/enemies/slimeBlue.png" id="1_qi2p4"]
+[ext_resource type="Texture2D" uid="uid://b4l588cf3c7nx" path="res://platformpacks/platform_pack1/enemies/slimeBlue_blue.png" id="2_iifgy"]
+[ext_resource type="Texture2D" uid="uid://dcwe73ud6dern" path="res://platformpacks/platform_pack1/enemies/slimeBlue_squashed.png" id="3_epg4t"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3yqyl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_qi2p4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_iifgy")
+}],
+"loop": true,
+"name": &"crawl",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_epg4t")
+}],
+"loop": true,
+"name": &"squash",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_epg4t"]
+size = Vector2(22.176815, 38.00839)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iifgy"]
+size = Vector2(26.625, 8.25)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3yqyl"]
+radius = 12.999029
+height = 52.020554
+
+[node name="enemy" type="CharacterBody2D" unique_id=1172341893]
+collision_layer = 16
+collision_mask = 35
+script = ExtResource("1_iifgy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1636868294]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_3yqyl")
+animation = &"crawl"
+autoplay = "crawl"
+frame_progress = 0.9997124
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1875728304]
+position = Vector2(1.1192694, 5.888791)
+rotation = 1.5603243
+shape = SubResource("RectangleShape2D_epg4t")
+
+[node name="FloorChecker" type="RayCast2D" parent="." unique_id=480280593]
+target_position = Vector2(0, 20)
+collision_mask = 2
+
+[node name="TopChecker" type="Area2D" parent="." unique_id=176887829]
+collision_layer = 16
+collision_mask = 33
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopChecker" unique_id=1786670351]
+position = Vector2(0.6875, -12.125)
+shape = SubResource("RectangleShape2D_iifgy")
+
+[node name="SidesChecker" type="Area2D" parent="." unique_id=218318798]
+collision_layer = 16
+collision_mask = 33
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SidesChecker" unique_id=1686576336]
+position = Vector2(0, 4)
+rotation = 1.558579
+shape = SubResource("CapsuleShape2D_3yqyl")
+
+[node name="Timer" type="Timer" parent="." unique_id=1372547353]
+wait_time = 0.548
+one_shot = true
+
+[connection signal="body_entered" from="TopChecker" to="." method="_on_top_checker_body_entered"]
+[connection signal="body_entered" from="SidesChecker" to="." method="_on_sides_checker_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
